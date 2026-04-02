@@ -1,0 +1,19 @@
+{
+  "name": "cinematic-sites-api",
+  "version": "1.0.0",
+  "description": "Cinematic Sites SaaS — Phase 1 Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.82.0",
+    "dotenv": "^17.4.0",
+    "express": "^4.21.2",
+    "zod": "^3.24.2"
+  }
+}

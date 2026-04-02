@@ -1,0 +1,58 @@
+Phase 1: The Ingestion & Brain (Backend Module)
+This is where raw data becomes structured code. Do not let the AI build UI here.
+
+The Trigger: A user pastes a URL into your landing page.
+
+The Scraper: Your Express.js backend receives the URL and uses the Firecrawl API to extract the raw text (business name, menu, about us, address).
+
+The LLM: The backend sends that raw text to Claude 3.5 Sonnet (via Anthropic API) with a strict system prompt.
+
+The Output: Claude returns a perfectly structured JSON Object containing the copywriting, hex color codes, and layout configuration.
+
+Phase 2: The Visual Engine (Backend Module)
+We generate the assets instantly without freezing the server.
+
+The Trigger: Triggered immediately after the JSON is generated.
+
+The Generator: Your Express server reads the "scene descriptions" from the JSON and fires concurrent requests to an image API (like Flux.1 via Fal.ai or Nano Banana 2).
+
+The Output: High-resolution image URLs are returned and injected into the final JSON object.
+
+Phase 3: The Queue (Infrastructure)
+If 10 users hit your site at once, this is what keeps your app alive.
+
+The Stack: Redis + BullMQ.
+
+The Logic: When the user clicks "Generate", Phase 1 and Phase 2 are pushed into a background queue. Your server immediately responds to the frontend with a job_id.
+
+The UX: The React frontend polls the server using that job_id and displays a slick loading bar until the JSON and images are ready.
+
+Phase 4: The "Trap" Editor (Frontend Module)
+This is the "Wow" moment where you hook the user. They get to play with the product, but they don't own it yet.
+
+The UI: A React dashboard split into two sections. On the left, a control panel mapping to the generated JSON (colors, text boxes). On the right, a live preview of the website built using your pre-coded cinematic React components (Hero, Accordion, Gallery).
+
+The Interactivity: If they type a new headline on the left, the React preview updates instantly on the right.
+
+The Lock: The preview has a watermark, or the URL is hidden. They cannot share it with their customers yet.
+
+Phase 5: The Monetization Engine (The Checkout)
+This handles the three different types of buyers.
+
+Path A: The Standard User ($19/mo)
+
+The bakery owner clicks "Publish". They pay via Stripe.
+
+Your Express server takes their specific JSON and triggers the Vercel API to deploy a live, hosted website. You manage the hosting; they get a custom domain.
+
+Path B: The Agency Tier ($99/mo)
+
+The freelancer signs up. This unlocks "White-Label Preview Links" so they can send the unwatermarked preview to their client for approval.
+
+They can deploy and manage multiple client sites under one Vercel-backed dashboard.
+
+Path C: The Code Ransom ($149 One-Time)
+
+The developer clicks "Export Source Code". They pay the massive one-time fee.
+
+Your Express server takes your base React template, injects their specific JSON and image URLs, packages it into a .zip file using Node.js, and triggers a download.
